@@ -180,63 +180,26 @@
         }
         if (!await recordStaffAccess('reports_export')) return;
 
-        const headers = [
-            'Reference ID',
-            'Date',
-            'Start Time',
-            'End Time',
-            'Client Name',
-            'Client Phone',
-            'Client Email',
-            'Vehicle',
-            'Plate Number',
-            'Service',
-            'Status',
-            'Total Due (PHP)'
-        ];
-
-        const escapeCsv = (val, isPhone = false) => {
-            let s = (val === null || val === undefined) ? '' : String(val);
-            const plainPhone = isPhone && /^\+?[0-9][0-9 ()-]*$/.test(s);
-            if (!plainPhone && /^[\u0000-\u0020]*[=+\-@]/.test(s)) s = "'" + s;
-            if (s.includes('"') || s.includes(',') || s.includes('\n') || s.includes('\r')) {
-                return '"' + s.replace(/"/g, '""') + '"';
-            }
-            return s;
+        const statusSelect = $('filter-status');
+        const serviceSelect = $('filter-service');
+        const filters = {
+            generatedAt: new Intl.DateTimeFormat('en-PH', {
+                timeZone: 'Asia/Manila',
+                dateStyle: 'medium',
+                timeStyle: 'short',
+            }).format(new Date()),
+            dateFrom: $('date-from').value,
+            dateTo: $('date-to').value,
+            status: statusSelect.options[statusSelect.selectedIndex].textContent,
+            service: serviceSelect.options[serviceSelect.selectedIndex].textContent,
         };
-
-        const lines = [headers.map(escapeCsv).join(',')];
-
-        cachedRows.forEach((r) => {
-            const start = new Date(r.starts_at);
-            const end = new Date(r.ends_at);
-            const c = r.client || {};
-            const v = r.vehicle || {};
-            const svc = r.service || {};
-
-            const row = [
-                r.ref_id,
-                S.fmtDateLong(start),
-                S.fmtTime(start),
-                S.fmtTime(end),
-                c.full_name || '',
-                c.phone || '',
-                c.email || '',
-                [(v.make || ''), (v.model || '')].filter(Boolean).join(' '),
-                v.plate_number || '',
-                svc.name || '',
-                r.status,
-                r.total_due_php
-            ];
-
-            lines.push(row.map((value, index) =>
-                escapeCsv(value, headers[index] === 'Client Phone')
-            ).join(','));
-        });
-
-        const csvContent = lines.join('\r\n');
-        // Prepend UTF-8 BOM so Microsoft Excel correctly recognizes UTF-8 encoding
-        const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+        const csvContent = window.ALT_REPORT_EXPORT.buildReportCsv(
+            cachedRows,
+            filters,
+            S.fmtDateLong,
+            S.fmtTime
+        );
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
 
         const fromLabel = $('date-from').value || 'all';

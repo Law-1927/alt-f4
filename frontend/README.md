@@ -39,6 +39,7 @@ is no build step: open the folder in VS Code and use **Live Server**
 | `shop-config.js` | Opening hours and closed days (**placeholder values**) |
 | `slots.js` | Pure date and time-slot logic (no page access) |
 | `ops.js` | Pure dashboard helpers: allowed status changes and daily totals |
+| `report-export.js` | Pure report CSV formatting and serialization helpers |
 | `login.js`, `home.js`, `book-service.js`, `book-schedule.js`, `book-confirmation.js`, `dashboard.js`, `history.js`, `reports.js` | One script per page |
 | `theme.js` | Tailwind color theme, same as the wireframe |
 
