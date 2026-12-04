@@ -312,7 +312,7 @@ body.auth-open { overflow: hidden; }
     }
     .main-nav.open { display: flex; }
     .header-actions { margin-right: 14px; margin-left: auto; }
-    .header-actions .btn { padding: 9px; font-size: 10px; }
+    .header-actions .btn { padding: 9px 10px; font-size: 10px; white-space: nowrap; }
     .brand-mark { width: 36px; height: 36px; font-size: 12px; }
     .brand-copy strong { font-size: 10px; }
     .brand-copy small { font-size: 7px; }
@@ -342,6 +342,13 @@ body.auth-open { overflow: hidden; }
 }
 
 @media (max-width: 480px) {
+    .header-actions { gap: 6px; margin-right: 10px; }
+    .header-actions .btn { padding: 8px; font-size: 9px; }
+    .hero h1 { font-size: clamp(36px, 9.5vw, 42px); line-height: 1.04; }
+    .hero-content { padding-top: 58px; padding-bottom: 62px; }
+    .hero { background-position: 78% center; }
+    .hero-shade { background: linear-gradient(90deg, rgba(0,0,0,.98) 0%, rgba(0,0,0,.92) 72%, rgba(0,0,0,.78) 100%); }
+    .hero-note { letter-spacing: 1px; }
     .footer-links { grid-template-columns: 1fr; gap: 24px; }
     .footer-group { gap: 9px; }
 }
