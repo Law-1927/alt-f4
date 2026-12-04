@@ -54,7 +54,10 @@
                     <div class="mobile-notices-panel bg-zinc-900 border border-zinc-800 rounded-lg p-4 flex flex-col h-full min-h-[420px]">
                         <div class="flex items-center justify-between pb-3 border-b border-zinc-800 mb-4">
                             <h2 class="font-bold uppercase text-xs text-zinc-300">Notifications</h2>
-                            <span id="notices-count" class="text-[10px] bg-zinc-800 text-zinc-400 px-2 py-0.5 rounded-full font-mono">0</span>
+                            <div class="flex items-center gap-3">
+                                <span id="notices-count" class="text-[10px] bg-zinc-800 text-zinc-400 px-2 py-0.5 rounded-full font-mono">0</span>
+                                <button id="clear-notifications" type="button" class="text-xs text-altRed underline hover:text-red-400 disabled:opacity-50 disabled:cursor-not-allowed">Clear all</button>
+                            </div>
                         </div>
                         <div id="notices-list" class="space-y-3 flex-1 overflow-y-auto max-h-[560px] pr-1">
                             <p class="text-xs text-zinc-500 py-4">Loading notices…</p>

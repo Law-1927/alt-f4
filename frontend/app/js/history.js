@@ -196,6 +196,7 @@
         const container = $('notices-list');
         container.replaceChildren();
         $('notices-count').textContent = String(notices.length);
+        $('clear-notifications').disabled = notices.length === 0;
 
         if (notices.length === 0) {
             const empty = document.createElement('p');
@@ -219,7 +220,17 @@
             const time = document.createElement('time');
             time.textContent = fmtTimestamp(n.created_at);
 
-            header.append(sender, time);
+            const actions = document.createElement('div');
+            actions.className = 'flex items-center gap-3';
+            const dismiss = document.createElement('button');
+            dismiss.type = 'button';
+            dismiss.className = 'text-[11px] text-zinc-400 underline hover:text-white';
+            dismiss.textContent = 'Dismiss';
+            dismiss.setAttribute('aria-label', 'Dismiss notification from ' + fmtTimestamp(n.created_at));
+            dismiss.addEventListener('click', () => dismissNotification(n.id, dismiss));
+
+            actions.append(time, dismiss);
+            header.append(sender, actions);
 
             const body = document.createElement('p');
             body.className = 'text-zinc-200 text-xs leading-relaxed whitespace-pre-wrap';
@@ -228,6 +239,58 @@
             bubble.append(header, body);
             container.append(bubble);
         });
+    }
+
+    let clientUserId = null;
+    async function dismissNotification(id, button) {
+        button.disabled = true;
+        try {
+            const { data, error } = await ALT.db.from('notifications')
+                .update({ dismissed_at: new Date().toISOString() })
+                .eq('id', id)
+                .eq('recipient_id', clientUserId)
+                .is('dismissed_at', null)
+                .select('id');
+
+            if (error) {
+                showMessage('Could not dismiss notification: ' + error.message, 'error');
+                return;
+            }
+            if (!data || data.length === 0) {
+                showMessage('That notification is no longer available.', 'error');
+                await loadAll();
+                return;
+            }
+            await loadAll();
+        } catch (err) {
+            showMessage('Could not dismiss notification: ' + err.message, 'error');
+        } finally {
+            button.disabled = false;
+        }
+    }
+
+    async function clearNotifications() {
+        if (Number($('notices-count').textContent) === 0) return;
+        if (!window.confirm('Clear all notifications from your dashboard? They will be hidden from your view but kept in the system records.')) return;
+
+        const button = $('clear-notifications');
+        button.disabled = true;
+        try {
+            const { error } = await ALT.db.from('notifications')
+                .update({ dismissed_at: new Date().toISOString() })
+                .eq('recipient_id', clientUserId)
+                .is('dismissed_at', null);
+
+            if (error) {
+                showMessage('Could not clear notifications: ' + error.message, 'error');
+                return;
+            }
+            await loadAll();
+        } catch (err) {
+            showMessage('Could not clear notifications: ' + err.message, 'error');
+        } finally {
+            button.disabled = Number($('notices-count').textContent) === 0;
+        }
     }
 
     let loadSeq = 0;
@@ -244,6 +307,7 @@
                     .order('starts_at', { ascending: false }),
                 ALT.db.from('notifications')
                     .select('id, appointment_id, message, channel, created_at')
+                    .is('dismissed_at', null)
                     .order('created_at', { ascending: false }),
             ]);
         } catch (err) {
@@ -272,6 +336,8 @@
 
     $('signout').addEventListener('click', () => ALT.signOut());
     $('delete-account').addEventListener('click', handleDeleteAccount);
+    $('clear-notifications').addEventListener('click', clearNotifications);
+    clientUserId = session.user.id;
 
     try {
         const profile = await ALT.getMyProfile(session.user.id);
