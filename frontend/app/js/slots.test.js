@@ -57,12 +57,14 @@ test('returns no slots on a closed day', () => {
     assert.deepEqual(result.slots, []);
 });
 
-test('allows today and future dates while rejecting past dates', () => {
+test('accepts only dates inside the inclusive 60-day booking window', () => {
     const today = '2026-01-05';
+    const lastBookableDay = S.addDays(today, 60);
 
-    assert.equal(S.isNotPastDate(today, today), true);
-    assert.equal(S.isNotPastDate(S.addDays(today, 365), today), true);
-    assert.equal(S.isNotPastDate(S.addDays(today, -1), today), false);
+    assert.equal(S.isWithinBookingWindow(today, today, 60), true);
+    assert.equal(S.isWithinBookingWindow(lastBookableDay, today, 60), true);
+    assert.equal(S.isWithinBookingWindow(S.addDays(today, -1), today, 60), false);
+    assert.equal(S.isWithinBookingWindow(S.addDays(today, 61), today, 60), false);
 });
 
 test('formats Manila today as an ISO date across a UTC day boundary', () => {

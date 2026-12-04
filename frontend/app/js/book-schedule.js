@@ -45,7 +45,9 @@
     function setBookingDateBounds() {
         const today = S.todayInManila();
         $('date').min = today;
-        $('date').removeAttribute('max');
+        $('date').max = S.addDays(today, shop.BOOKING_WINDOW_DAYS);
+        $('date-help').textContent = 'Past dates are disabled. Booking is available up to '
+            + shop.BOOKING_WINDOW_DAYS + ' days ahead.';
         return today;
     }
 
@@ -123,9 +125,14 @@
         updateConfirm();
         if (!date) return;
 
-        if (!S.isNotPastDate(date, today)) {
+        if (date < today) {
             clearPastBookingDate(today);
             return;
+        }
+
+        if (!S.isWithinBookingWindow(date, today, shop.BOOKING_WINDOW_DAYS)) {
+            $('slots').replaceChildren();
+            return setCheck('Please choose a date within the next ' + shop.BOOKING_WINDOW_DAYS + ' days.', false);
         }
 
         const seq = ++loadSeq;
