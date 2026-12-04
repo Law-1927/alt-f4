@@ -45,7 +45,7 @@
     function setBookingDateBounds() {
         const today = S.todayInManila();
         $('date').min = today;
-        $('date').max = S.addDays(today, shop.BOOKING_WINDOW_DAYS);
+        $('date').removeAttribute('max');
         return today;
     }
 
@@ -123,9 +123,9 @@
         updateConfirm();
         if (!date) return;
 
-        if (!S.isWithinBookingWindow(date, today, shop.BOOKING_WINDOW_DAYS)) {
-            $('slots').replaceChildren();
-            return setCheck('Please choose a date within the next ' + shop.BOOKING_WINDOW_DAYS + ' days.', false);
+        if (!S.isNotPastDate(date, today)) {
+            clearPastBookingDate(today);
+            return;
         }
 
         const seq = ++loadSeq;

@@ -12,5 +12,4 @@ window.ALT_SHOP = {
     CLOSE_HOUR: 18,             // 6:00 PM — a job must FINISH by this time
     CLOSED_WEEKDAYS: [0],       // 0 = Sunday, 1 = Monday, ... 6 = Saturday
     SLOT_STEP_MINS: 60,         // a new start time every hour
-    BOOKING_WINDOW_DAYS: 60,    // how far ahead clients can book
 };

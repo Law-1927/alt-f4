@@ -36,7 +36,7 @@ is no build step: open the folder in VS Code and use **Live Server**
 |---|---|
 | `supabase-config.js` | Project URL and publishable key (safe to commit). **Never put the secret or `service_role` key here** |
 | `supabase-client.js` | Shared Supabase client and auth helpers |
-| `shop-config.js` | Opening hours, closed days, and booking window (**placeholder values**) |
+| `shop-config.js` | Opening hours and closed days (**placeholder values**) |
 | `slots.js` | Pure date and time-slot logic (no page access) |
 | `ops.js` | Pure dashboard helpers: allowed status changes and daily totals |
 | `login.js`, `home.js`, `book-service.js`, `book-schedule.js`, `book-confirmation.js`, `dashboard.js`, `history.js`, `reports.js` | One script per page |
