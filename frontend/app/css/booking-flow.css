@@ -4,12 +4,14 @@
     flex-direction: column;
     background: var(--paper);
     color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
 }
 
 .booking-site::before { display: none; }
 
 .booking-header { flex: 0 0 auto; }
-.booking-nav { display: flex; gap: 30px; color: #c9c9c9; font-size: 13px; }
+.booking-nav { display: flex; gap: 30px; color: #c9c9c9; font-size: 15px; }
 .booking-nav a:hover { color: #fff; }
 .booking-actions { display: flex; flex: 0 0 auto; }
 
@@ -66,7 +68,7 @@ main.booking-main {
     border: 1px solid #ccc;
     border-radius: 50%;
     color: #777;
-    font: 700 11px Montserrat, sans-serif;
+    font: 700 12px Montserrat, sans-serif;
 }
 .booking-progress li.is-current { color: #111; }
 .booking-progress li.is-current > span:first-child { border-color: var(--red); background: var(--red); color: #fff; }
@@ -109,7 +111,7 @@ main.booking-main {
     display: inline-block;
     margin-bottom: 22px;
     color: #555;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
 }
 .booking-back:hover { color: var(--red); }
@@ -187,7 +189,7 @@ main.booking-main {
 .booking-receipt-total { grid-column: 1 / -1; font-size: 18px; font-weight: 700; }
 .booking-receipt-total dd { color: var(--red); }
 .booking-confirmation-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.booking-confirmation-actions .btn { min-height: 48px; font-size: 13px; }
+.booking-confirmation-actions .btn { min-height: 48px; font-size: 14px; }
 .booking-confirmation-actions .btn-ghost { border-color: #bbb; color: #222; }
 .booking-confirmation-actions .btn-ghost:hover { border-color: #222; }
 
@@ -200,7 +202,7 @@ main.booking-main {
     border-top: 1px solid #292929;
     background: #080808;
     color: #aaa;
-    font-size: 12px;
+    font-size: 14px;
 }
 .booking-footer nav { display: flex; flex-wrap: wrap; gap: 24px; }
 .booking-footer a:hover { color: #fff; }
@@ -228,8 +230,8 @@ html[data-theme="dark"] .booking-confirmation-actions .btn-ghost:hover { border-
 @media (max-width: 760px) {
     .booking-nav { display: none; }
     .booking-main { padding-top: 38px; padding-bottom: 48px; }
-    .booking-progress li { gap: 8px; padding: 13px 7px; font-size: 11px; }
-    .booking-progress li > span:first-child { width: 28px; height: 28px; font-size: 9px; }
+    .booking-progress li { gap: 8px; padding: 13px 7px; font-size: 13px; }
+    .booking-progress li > span:first-child { width: 30px; height: 30px; font-size: 12px; }
     .booking-schedule-grid { grid-template-columns: 1fr; }
     .booking-slot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -237,10 +239,10 @@ html[data-theme="dark"] .booking-confirmation-actions .btn-ghost:hover { border-
 @media (max-width: 520px) {
     .booking-header { padding-right: 16px; padding-left: 16px; }
     .booking-header .brand { gap: 7px; }
-    .booking-header .brand-mark { width: 35px; height: 35px; font-size: 11px; }
-    .booking-header .brand-copy strong { font-size: 9px; }
-    .booking-header .brand-copy small { font-size: 7px; }
-    .booking-actions .btn { padding: 9px 10px; font-size: 10px; }
+    .booking-header .brand-mark { width: 35px; height: 35px; font-size: 12px; }
+    .booking-header .brand-copy strong { font-size: 12px; }
+    .booking-header .brand-copy small { font-size: 12px; letter-spacing: 1px; }
+    .booking-actions .btn { padding: 9px 10px; font-size: 12px; }
     .booking-main { padding-right: 16px; padding-left: 16px; }
     .booking-intro h1 { letter-spacing: -1px; }
     .booking-progress li { flex-direction: column; align-items: flex-start; }

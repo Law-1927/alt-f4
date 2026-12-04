@@ -23,7 +23,8 @@
     border: 0;
     background: transparent;
     color: var(--alt-muted);
-    font-size: 11px;
+    padding: 4px;
+    font-size: 13px;
     font-weight: 700;
 }
 
@@ -40,6 +41,8 @@ body {
     background: var(--alt-paper);
     color: var(--alt-ink);
     font-family: 'DM Sans', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
 }
 
 body::before {
@@ -102,15 +105,19 @@ main[class] li {
 }
 
 main[class] [class~="text-[9px]"] {
-    font-size: 10px !important;
+    font-size: 12px !important;
 }
 
 main[class] [class~="text-[10px]"] {
-    font-size: 11px !important;
+    font-size: 12px !important;
 }
 
 main[class] [class~="text-[11px]"] {
-    font-size: 12px !important;
+    font-size: 13px !important;
+}
+
+main[class] [class~="text-xs"] {
+    font-size: 14px !important;
 }
 
 main[class] .text-white {
@@ -138,7 +145,7 @@ main[class] .text-zinc-500 {
 
 main[class] .text-zinc-600,
 main[class] .text-zinc-700 {
-    color: #888 !important;
+    color: #666 !important;
 }
 
 main[class] [class*="bg-black"],
@@ -207,11 +214,12 @@ main[class] textarea {
     background-color: #fff !important;
     border: 1px solid #d8d6d1 !important;
     border-radius: 3px;
+    font-size: 16px !important;
 }
 
 main[class] input::placeholder,
 main[class] textarea::placeholder {
-    color: #8a8a8a;
+    color: #737373;
 }
 
 main[class] input:focus,
@@ -462,7 +470,7 @@ html.auth-embedded .color-mode-toggle {
     padding-top: 12px;
     border-top: 1px solid var(--alt-line);
     text-align: center;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .app-page-footer a {
