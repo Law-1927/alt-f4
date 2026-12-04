@@ -6,6 +6,9 @@
     const msg = $('msg');
     const embedded = new URLSearchParams(window.location.search).get('embed') === '1';
     const urlParams = new URLSearchParams(window.location.search);
+    let isPasswordRecovery =
+        urlParams.get('mode') === 'recovery' ||
+        new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery';
 
     document.querySelectorAll('[data-password-toggle]').forEach((button) => {
         button.addEventListener('click', () => {
@@ -98,7 +101,7 @@
                 showMessage('Could not verify your session. ' + error.message);
                 return;
             }
-            if (urlParams.get('mode') === 'recovery') {
+            if (isPasswordRecovery) {
                 if (data.session) showPasswordReset();
                 else showMessage('This password reset link is invalid or has expired.');
                 return;
@@ -114,7 +117,10 @@
     })();
 
     ALT.db.auth.onAuthStateChange((event) => {
-        if (event === 'PASSWORD_RECOVERY') showPasswordReset();
+        if (event === 'PASSWORD_RECOVERY') {
+            isPasswordRecovery = true;
+            showPasswordReset();
+        }
     });
 
     $('forgot-password-form').addEventListener('submit', async (e) => {
