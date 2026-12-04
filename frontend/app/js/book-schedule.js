@@ -49,6 +49,18 @@
         return today;
     }
 
+    function clearPastBookingDate(today) {
+        const date = $('date');
+        if (!date.value || date.value >= today) return false;
+
+        date.value = '';
+        selected = null;
+        $('slots').replaceChildren();
+        updateConfirm();
+        setCheck('That date has passed. Please choose today or a future date.', false);
+        return true;
+    }
+
     function setCheck(text, ok) {
         const el = $('check');
         el.textContent = '';
@@ -187,16 +199,12 @@
 
     const today = setBookingDateBounds();
     $('date').value = S.firstOpenDay(today, shop);
+    $('date').addEventListener('focus', () => {
+        clearPastBookingDate(setBookingDateBounds());
+    });
     $('date').addEventListener('change', () => {
         const minDate = setBookingDateBounds();
-        if ($('date').value && $('date').value < minDate) {
-            $('date').value = '';
-            selected = null;
-            $('slots').replaceChildren();
-            updateConfirm();
-            setCheck('Past dates are unavailable. Please choose today or a future date.', false);
-            return;
-        }
+        if (clearPastBookingDate(minDate)) return;
         loadSlots();
     });
     await loadSlots();
