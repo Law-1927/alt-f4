@@ -30,8 +30,17 @@
         <form id="login-form" class="space-y-4" novalidate>
             <input id="login-email" type="email" autocomplete="email" placeholder="juan.delacruz@email.com" required
                    class="w-full bg-zinc-900 border border-zinc-700 p-3 text-sm text-zinc-300">
-            <input id="login-password" type="password" autocomplete="current-password" placeholder="Password" required
-                   class="w-full bg-zinc-900 border border-zinc-700 p-3 text-sm text-zinc-300">
+            <div class="password-field">
+                <input id="login-password" type="password" autocomplete="current-password" placeholder="Password" required
+                       class="w-full bg-zinc-900 border border-zinc-700 p-3 pr-12 text-sm text-zinc-300">
+                <button type="button" class="password-toggle" data-password-toggle="login-password"
+                        aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <div class="text-right">
+                <button id="forgot-password-link" type="button" class="text-xs text-altRed underline hover:text-red-400">
+                    Forgot password?
+                </button>
+            </div>
             <button id="login-btn" type="submit" class="w-full bg-altRed text-white font-bold py-3 mt-2 text-sm uppercase">Secure Login</button>
         </form>
 
@@ -42,13 +51,50 @@
                    class="w-full bg-zinc-900 border border-zinc-700 p-3 text-sm text-zinc-300">
             <input id="reg-email" type="email" autocomplete="email" placeholder="Email" required
                    class="w-full bg-zinc-900 border border-zinc-700 p-3 text-sm text-zinc-300">
-            <input id="reg-password" type="password" autocomplete="new-password" placeholder="Password (at least 8 characters)" required
-                   class="w-full bg-zinc-900 border border-zinc-700 p-3 text-sm text-zinc-300">
+            <div class="password-field">
+                <input id="reg-password" type="password" autocomplete="new-password" placeholder="Password (at least 8 characters)" required
+                       class="w-full bg-zinc-900 border border-zinc-700 p-3 pr-12 text-sm text-zinc-300">
+                <button type="button" class="password-toggle" data-password-toggle="reg-password"
+                        aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
             <label class="flex items-start gap-2 text-xs text-zinc-400">
                 <input id="reg-terms" type="checkbox" class="mt-0.5 accent-red-600">
                 <span>I agree to the <a href="terms.html" target="_top" class="text-altRed underline">Terms and Conditions</a> and have read the Privacy Notice under Republic Act No. 10173.</span>
             </label>
             <button id="reg-btn" type="submit" class="w-full bg-altRed text-white font-bold py-3 mt-2 text-sm uppercase">Create Account</button>
+        </form>
+
+        <form id="forgot-password-form" class="space-y-4 hidden" novalidate>
+            <p class="text-xs text-zinc-400">Enter your email and we will send you a secure password reset link.</p>
+            <input id="forgot-email" type="email" autocomplete="email" placeholder="Email address" required
+                   class="w-full bg-zinc-900 border border-zinc-700 p-3 text-sm text-zinc-300">
+            <button id="forgot-btn" type="submit" class="w-full bg-altRed text-white font-bold py-3 text-sm uppercase">
+                Send Reset Link
+            </button>
+            <button id="forgot-back" type="button" class="w-full border border-zinc-700 text-zinc-300 font-bold py-3 text-sm uppercase">
+                Back to Login
+            </button>
+        </form>
+
+        <form id="reset-password-form" class="space-y-4 hidden" novalidate>
+            <p class="text-xs text-zinc-400">Enter your new password.</p>
+            <div class="password-field">
+                <input id="reset-password" type="password" autocomplete="new-password"
+                       placeholder="New password (at least 8 characters)" required
+                       class="w-full bg-zinc-900 border border-zinc-700 p-3 pr-12 text-sm text-zinc-300">
+                <button type="button" class="password-toggle" data-password-toggle="reset-password"
+                        aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <div class="password-field">
+                <input id="reset-password-confirm" type="password" autocomplete="new-password"
+                       placeholder="Confirm new password" required
+                       class="w-full bg-zinc-900 border border-zinc-700 p-3 pr-12 text-sm text-zinc-300">
+                <button type="button" class="password-toggle" data-password-toggle="reset-password-confirm"
+                        aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <button id="reset-password-btn" type="submit" class="w-full bg-altRed text-white font-bold py-3 text-sm uppercase">
+                Update Password
+            </button>
         </form>
 
         <p class="mt-4 text-center text-[11px] text-zinc-500">
