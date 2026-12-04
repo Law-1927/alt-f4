@@ -486,6 +486,121 @@ html.auth-embedded .color-mode-toggle {
     }
 }
 
+@media (max-width: 640px) {
+    body.min-h-screen {
+        align-items: flex-start;
+        padding: 8px;
+    }
+
+    main[class] {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    main[class] > header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    main[class] > header > span:last-child {
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 16px;
+    }
+
+    main[class] > header > span:last-child > * {
+        display: inline-flex;
+        min-height: 32px;
+        align-items: center;
+    }
+
+    .mobile-date-controls {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .mobile-date-controls input[type="date"] {
+        min-width: 0;
+        flex: 1 1 140px;
+    }
+
+    .mobile-report-filters {
+        width: 100%;
+    }
+
+    .mobile-report-filters > div {
+        min-width: 0;
+        flex: 1 1 130px;
+    }
+
+    .mobile-report-filters input,
+    .mobile-report-filters select {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .mobile-report-actions {
+        width: 100%;
+    }
+
+    .mobile-report-actions button {
+        min-height: 42px;
+        flex: 1 1 120px;
+    }
+
+    .mobile-report-presets {
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+
+    .mobile-notices-panel {
+        min-height: 0;
+    }
+
+    #analytics-chart {
+        gap: 4px;
+    }
+
+    main[class] .overflow-x-auto {
+        max-width: 100%;
+    }
+
+    .color-mode-toggle {
+        right: 12px;
+        bottom: 12px;
+        width: 42px;
+        height: 42px;
+    }
+
+    .page-loader-card {
+        max-width: 100%;
+        padding: 14px 16px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+    body.min-h-screen {
+        padding: 6px;
+    }
+
+    main[class] > header {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .mobile-date-controls {
+        gap: 6px;
+    }
+
+    .mobile-date-controls button {
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+}
+
 @keyframes app-page-enter {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
